@@ -1,9 +1,6 @@
 def file_reader(input_file):
-    input_array = []
     with open(input_file) as file:
-        for line in file:
-            input_array.append(int(line))
-
+        input_array = [int(line) for line in file]
     return input_array
 
 

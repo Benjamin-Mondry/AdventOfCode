@@ -4,9 +4,9 @@ def file_reader(input_file):
     return input_array
 
 
-def three_most_common_id():
+def three_most_common_id(input_txt):
     # O(n(logn) + m) solution, definitely over complicated it )
-    input = file_reader("input.txt")
+    input = file_reader(input_txt)
 
     if len(input) <= 1:
         print("invalid input")
@@ -38,4 +38,4 @@ def three_most_common_id():
     return total
 
 
-print(three_most_common_id())
+print(three_most_common_id("input.txt"))

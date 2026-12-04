@@ -3,40 +3,44 @@ def file_reader(input_file):
     with open(input_file) as file:
         for line in file:
             res += line
-    return res
-
-
-# def waypoint_finder(file_txt):
-#     input = file_reader(file_txt)
-#     print(input)
-
-#     total_distance = None
-
-#     pointer = 0
-
-#     start = input[pointer]
-#     print(start)
+    return res.strip()
 
 
 # waypoint_finder("input.txt")
-def distance(string_start, string_end, pattern, total):
-    distance_between_strings = 0
+def distance(colour, pattern, total, start_waypoint):
+    # stores our positions {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
 
-    start = pattern[string_start]
+    # used instead of tryna do back tracking when pattern repeats
+    pre_process_positions = {}
 
-    total += distance_between_strings
+    for i in range(len(pattern)):
+        pre_process_positions[pattern[i]] = i
+
+    start_position = pre_process_positions[start_waypoint]
+
+    end_position = pre_process_positions[colour]
+
+    if start_position >= end_position:
+        total += len(pattern) - (start_position - end_position)
+
+    else:
+        total += end_position - start_position
+
+    start_waypoint = colour
+
+    return total, start_waypoint
 
 
-def waypoint_finder(input):
+def waypoint_finder(input_txt):
+    input = file_reader(input_txt)
     pattern = "roygbv"
     total = 0
-    position = "r"
+    start_waypoint = "r"
 
-    for i in range(len(input)):
-        if i == 0 and input[i] == "r":
-            total += len(pattern)
+    for colour in input:
+        total, start_waypoint = distance(colour, pattern, total, start_waypoint)
 
-        distance(position, i)
+    return total
 
 
-print(waypoint_finder("roygbv"))
+print(waypoint_finder("input.txt"))

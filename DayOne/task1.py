@@ -13,8 +13,6 @@ def three_most_common_id(input_txt):
 
     max_num = max(input)
 
-    input.sort()
-
     size = max_num + 1
     count_array = [0] * size
 

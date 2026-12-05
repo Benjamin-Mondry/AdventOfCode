@@ -84,7 +84,7 @@ def waypoint_finder(input_txt):
     # O(input)
     for colour in input:
         total, start_waypoint = distance(
-            colour, pattern, total, start_waypoint, count_dict, pre_process_positions
+            pattern, total, start_waypoint, count_dict, pre_process_positions
         )
 
     return total

@@ -1,9 +1,8 @@
 def file_reader(input_file):
-    res = ""
     with open(input_file) as file:
-        for line in file:
-            res += line
-    return res.strip()
+        text = [line for line in file]
+
+    return "".join(text).strip("\n")
 
 
 def greedily_choose_end_position(
